@@ -26,6 +26,10 @@ jobs:
         hugo-version: 'latest'
         extended: true
 
+    # Hugo 0.170+ dropped LibSass (no more extended edition); Sass needs Dart Sass
+    - name: Setup Dart Sass
+      run: sudo snap install dart-sass
+
     - name: Build
       run: |
         cd exampleSite
